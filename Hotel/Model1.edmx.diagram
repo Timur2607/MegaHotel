@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="8106373354eb426fab93a11077f59b6b" Name="Diagram1">
+        <EntityTypeShape EntityType="HotelUytModel.CleaningAssignment" Width="1.5" PointX="3" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="HotelUytModel.Floor" Width="1.5" PointX="0.75" PointY="4" IsExpanded="true" />
+        <EntityTypeShape EntityType="HotelUytModel.Guest" Width="1.5" PointX="3.75" PointY="4" IsExpanded="true" />
+        <EntityTypeShape EntityType="HotelUytModel.Room" Width="1.5" PointX="3" PointY="6.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="HotelUytModel.RoomCategory" Width="1.5" PointX="0.75" PointY="7" IsExpanded="true" />
+        <EntityTypeShape EntityType="HotelUytModel.RoomStatus" Width="1.5" PointX="6" PointY="3" IsExpanded="true" />
+        <EntityTypeShape EntityType="HotelUytModel.RoomStatusSnapshot" Width="1.5" PointX="8.25" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="HotelUytModel.Staff" Width="1.5" PointX="0.75" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="HotelUytModel.Stay" Width="1.5" PointX="6" PointY="6.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="HotelUytModel.StayPaymentSummary" Width="1.5" PointX="8.25" PointY="6.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="HotelUytModel.StayRoom" Width="1.5" PointX="8.25" PointY="9.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="HotelUytModel.UserAccount" Width="1.5" PointX="0.75" PointY="10.5" IsExpanded="true" />
+        <AssociationConnector Association="HotelUytModel.FK_Cleaning_Floor" ManuallyRouted="false" />
+        <AssociationConnector Association="HotelUytModel.FK_Cleaning_Staff" ManuallyRouted="false" />
+        <AssociationConnector Association="HotelUytModel.FK_Room_Floor" ManuallyRouted="false" />
+        <AssociationConnector Association="HotelUytModel.FK_Stay_Guest" ManuallyRouted="false" />
+        <AssociationConnector Association="HotelUytModel.FK_Room_Category" ManuallyRouted="false" />
+        <AssociationConnector Association="HotelUytModel.FK_Snapshot_Room" ManuallyRouted="false" />
+        <AssociationConnector Association="HotelUytModel.FK_StayRoom_Room" ManuallyRouted="false" />
+        <AssociationConnector Association="HotelUytModel.FK_Stay_Category" ManuallyRouted="false" />
+        <AssociationConnector Association="HotelUytModel.FK_Snapshot_Status" ManuallyRouted="false" />
+        <AssociationConnector Association="HotelUytModel.FK_Payment_Stay" ManuallyRouted="false" />
+        <AssociationConnector Association="HotelUytModel.FK_StayRoom_Stay" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="HotelUytModel.Service" Width="1.5" PointX="9" PointY="0.75" />
+        <EntityTypeShape EntityType="HotelUytModel.StayService" Width="1.5" PointX="11.25" PointY="7.5" />
+        <AssociationConnector Association="HotelUytModel.FK_StayService_Service" />
+        <AssociationConnector Association="HotelUytModel.FK_StayService_Stay" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

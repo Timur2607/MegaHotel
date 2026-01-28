@@ -1,0 +1,940 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="Хранилище HotelUytModel" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="CleaningAssignment">
+          <Key>
+            <PropertyRef Name="CleaningAssignmentID" />
+          </Key>
+          <Property Name="CleaningAssignmentID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="WorkDate" Type="date" Nullable="false" />
+          <Property Name="FloorID" Type="int" Nullable="false" />
+          <Property Name="StaffID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Floor">
+          <Key>
+            <PropertyRef Name="FloorID" />
+          </Key>
+          <Property Name="FloorID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FloorNo" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Guest">
+          <Key>
+            <PropertyRef Name="GuestID" />
+          </Key>
+          <Property Name="GuestID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FullName" Type="nvarchar" MaxLength="200" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Room">
+          <Key>
+            <PropertyRef Name="RoomID" />
+          </Key>
+          <Property Name="RoomID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RoomNumber" Type="int" Nullable="false" />
+          <Property Name="FloorID" Type="int" Nullable="false" />
+          <Property Name="RoomCategoryID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="RoomCategory">
+          <Key>
+            <PropertyRef Name="RoomCategoryID" />
+          </Key>
+          <Property Name="RoomCategoryID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CategoryName" Type="nvarchar" MaxLength="200" Nullable="false" />
+        </EntityType>
+        <EntityType Name="RoomStatus">
+          <Key>
+            <PropertyRef Name="RoomStatusID" />
+          </Key>
+          <Property Name="RoomStatusID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="StatusName" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="RoomStatusSnapshot">
+          <Key>
+            <PropertyRef Name="RoomStatusSnapshotID" />
+          </Key>
+          <Property Name="RoomStatusSnapshotID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SnapshotDate" Type="date" Nullable="false" />
+          <Property Name="RoomID" Type="int" Nullable="false" />
+          <Property Name="RoomStatusID" Type="int" Nullable="false" />
+          <Property Name="PlannedCheckoutDate" Type="date" />
+        </EntityType>
+        <EntityType Name="Service">
+          <Key>
+            <PropertyRef Name="ServiceID" />
+          </Key>
+          <Property Name="ServiceID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ServiceName" Type="nvarchar" MaxLength="120" Nullable="false" />
+          <Property Name="Unit" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Price" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="CreatedAt" Type="datetime2" Precision="0" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="1000" />
+        </EntityType>
+        <EntityType Name="Staff">
+          <Key>
+            <PropertyRef Name="StaffID" />
+          </Key>
+          <Property Name="StaffID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FullName" Type="nvarchar" MaxLength="200" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Stay">
+          <Key>
+            <PropertyRef Name="StayID" />
+          </Key>
+          <Property Name="StayID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GuestID" Type="int" Nullable="false" />
+          <Property Name="RoomCategoryID" Type="int" />
+          <Property Name="CheckInDate" Type="date" Nullable="false" />
+          <Property Name="CheckOutDate" Type="date" />
+          <Property Name="SourceTag" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="CheckOutDateKey" Type="date" StoreGeneratedPattern="Computed" Nullable="false" />
+          <Property Name="RoomCategoryKey" Type="int" StoreGeneratedPattern="Computed" Nullable="false" />
+        </EntityType>
+        <EntityType Name="StayPaymentSummary">
+          <Key>
+            <PropertyRef Name="StayPaymentSummaryID" />
+          </Key>
+          <Property Name="StayPaymentSummaryID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="StayID" Type="int" Nullable="false" />
+          <Property Name="AmountDue" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="AmountPaid" Type="decimal" Precision="18" Scale="2" />
+        </EntityType>
+        <EntityType Name="StayRoom">
+          <Key>
+            <PropertyRef Name="StayRoomID" />
+          </Key>
+          <Property Name="StayRoomID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="StayID" Type="int" Nullable="false" />
+          <Property Name="RoomID" Type="int" Nullable="false" />
+          <Property Name="AssignedFrom" Type="date" />
+          <Property Name="AssignedTo" Type="date" />
+        </EntityType>
+        <EntityType Name="StayService">
+          <Key>
+            <PropertyRef Name="StayServiceID" />
+          </Key>
+          <Property Name="StayServiceID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="StayID" Type="int" Nullable="false" />
+          <Property Name="ServiceID" Type="int" Nullable="false" />
+          <Property Name="Quantity" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="UnitPrice" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+          <Property Name="UsedAt" Type="datetime2" Precision="0" Nullable="false" />
+          <Property Name="Notes" Type="nvarchar" MaxLength="200" />
+          <Property Name="CreatedAt" Type="datetime2" Precision="0" Nullable="false" />
+          <Property Name="LineTotal" Type="decimal" Precision="21" Scale="4" StoreGeneratedPattern="Computed" />
+        </EntityType>
+        <EntityType Name="UserAccount">
+          <Key>
+            <PropertyRef Name="UserId" />
+          </Key>
+          <Property Name="UserId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Login" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="PasswordHash" Type="varbinary" MaxLength="64" Nullable="false" />
+          <Property Name="PasswordSalt" Type="varbinary" MaxLength="16" Nullable="false" />
+          <Property Name="Role" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="IsBlocked" Type="bit" Nullable="false" />
+          <Property Name="CreatedAt" Type="datetime2" Precision="7" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Cleaning_Floor">
+          <End Role="Floor" Type="Self.Floor" Multiplicity="1" />
+          <End Role="CleaningAssignment" Type="Self.CleaningAssignment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Floor">
+              <PropertyRef Name="FloorID" />
+            </Principal>
+            <Dependent Role="CleaningAssignment">
+              <PropertyRef Name="FloorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Cleaning_Staff">
+          <End Role="Staff" Type="Self.Staff" Multiplicity="1" />
+          <End Role="CleaningAssignment" Type="Self.CleaningAssignment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Staff">
+              <PropertyRef Name="StaffID" />
+            </Principal>
+            <Dependent Role="CleaningAssignment">
+              <PropertyRef Name="StaffID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Payment_Stay">
+          <End Role="Stay" Type="Self.Stay" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="StayPaymentSummary" Type="Self.StayPaymentSummary" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Stay">
+              <PropertyRef Name="StayID" />
+            </Principal>
+            <Dependent Role="StayPaymentSummary">
+              <PropertyRef Name="StayID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Room_Category">
+          <End Role="RoomCategory" Type="Self.RoomCategory" Multiplicity="1" />
+          <End Role="Room" Type="Self.Room" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RoomCategory">
+              <PropertyRef Name="RoomCategoryID" />
+            </Principal>
+            <Dependent Role="Room">
+              <PropertyRef Name="RoomCategoryID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Room_Floor">
+          <End Role="Floor" Type="Self.Floor" Multiplicity="1" />
+          <End Role="Room" Type="Self.Room" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Floor">
+              <PropertyRef Name="FloorID" />
+            </Principal>
+            <Dependent Role="Room">
+              <PropertyRef Name="FloorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Snapshot_Room">
+          <End Role="Room" Type="Self.Room" Multiplicity="1" />
+          <End Role="RoomStatusSnapshot" Type="Self.RoomStatusSnapshot" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Room">
+              <PropertyRef Name="RoomID" />
+            </Principal>
+            <Dependent Role="RoomStatusSnapshot">
+              <PropertyRef Name="RoomID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Snapshot_Status">
+          <End Role="RoomStatus" Type="Self.RoomStatus" Multiplicity="1" />
+          <End Role="RoomStatusSnapshot" Type="Self.RoomStatusSnapshot" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RoomStatus">
+              <PropertyRef Name="RoomStatusID" />
+            </Principal>
+            <Dependent Role="RoomStatusSnapshot">
+              <PropertyRef Name="RoomStatusID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Stay_Category">
+          <End Role="RoomCategory" Type="Self.RoomCategory" Multiplicity="0..1" />
+          <End Role="Stay" Type="Self.Stay" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RoomCategory">
+              <PropertyRef Name="RoomCategoryID" />
+            </Principal>
+            <Dependent Role="Stay">
+              <PropertyRef Name="RoomCategoryID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Stay_Guest">
+          <End Role="Guest" Type="Self.Guest" Multiplicity="1" />
+          <End Role="Stay" Type="Self.Stay" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Guest">
+              <PropertyRef Name="GuestID" />
+            </Principal>
+            <Dependent Role="Stay">
+              <PropertyRef Name="GuestID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StayRoom_Room">
+          <End Role="Room" Type="Self.Room" Multiplicity="1" />
+          <End Role="StayRoom" Type="Self.StayRoom" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Room">
+              <PropertyRef Name="RoomID" />
+            </Principal>
+            <Dependent Role="StayRoom">
+              <PropertyRef Name="RoomID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StayRoom_Stay">
+          <End Role="Stay" Type="Self.Stay" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="StayRoom" Type="Self.StayRoom" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Stay">
+              <PropertyRef Name="StayID" />
+            </Principal>
+            <Dependent Role="StayRoom">
+              <PropertyRef Name="StayID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StayService_Service">
+          <End Role="Service" Type="Self.Service" Multiplicity="1" />
+          <End Role="StayService" Type="Self.StayService" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service">
+              <PropertyRef Name="ServiceID" />
+            </Principal>
+            <Dependent Role="StayService">
+              <PropertyRef Name="ServiceID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StayService_Stay">
+          <End Role="Stay" Type="Self.Stay" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="StayService" Type="Self.StayService" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Stay">
+              <PropertyRef Name="StayID" />
+            </Principal>
+            <Dependent Role="StayService">
+              <PropertyRef Name="StayID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище HotelUytModelContainer">
+          <EntitySet Name="CleaningAssignment" EntityType="Self.CleaningAssignment" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Floor" EntityType="Self.Floor" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Guest" EntityType="Self.Guest" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Room" EntityType="Self.Room" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RoomCategory" EntityType="Self.RoomCategory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RoomStatus" EntityType="Self.RoomStatus" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RoomStatusSnapshot" EntityType="Self.RoomStatusSnapshot" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Service" EntityType="Self.Service" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Staff" EntityType="Self.Staff" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Stay" EntityType="Self.Stay" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="StayPaymentSummary" EntityType="Self.StayPaymentSummary" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="StayRoom" EntityType="Self.StayRoom" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="StayService" EntityType="Self.StayService" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UserAccount" EntityType="Self.UserAccount" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Cleaning_Floor" Association="Self.FK_Cleaning_Floor">
+            <End Role="Floor" EntitySet="Floor" />
+            <End Role="CleaningAssignment" EntitySet="CleaningAssignment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Cleaning_Staff" Association="Self.FK_Cleaning_Staff">
+            <End Role="Staff" EntitySet="Staff" />
+            <End Role="CleaningAssignment" EntitySet="CleaningAssignment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Payment_Stay" Association="Self.FK_Payment_Stay">
+            <End Role="Stay" EntitySet="Stay" />
+            <End Role="StayPaymentSummary" EntitySet="StayPaymentSummary" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Room_Category" Association="Self.FK_Room_Category">
+            <End Role="RoomCategory" EntitySet="RoomCategory" />
+            <End Role="Room" EntitySet="Room" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Room_Floor" Association="Self.FK_Room_Floor">
+            <End Role="Floor" EntitySet="Floor" />
+            <End Role="Room" EntitySet="Room" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Snapshot_Room" Association="Self.FK_Snapshot_Room">
+            <End Role="Room" EntitySet="Room" />
+            <End Role="RoomStatusSnapshot" EntitySet="RoomStatusSnapshot" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Snapshot_Status" Association="Self.FK_Snapshot_Status">
+            <End Role="RoomStatus" EntitySet="RoomStatus" />
+            <End Role="RoomStatusSnapshot" EntitySet="RoomStatusSnapshot" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Stay_Category" Association="Self.FK_Stay_Category">
+            <End Role="RoomCategory" EntitySet="RoomCategory" />
+            <End Role="Stay" EntitySet="Stay" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Stay_Guest" Association="Self.FK_Stay_Guest">
+            <End Role="Guest" EntitySet="Guest" />
+            <End Role="Stay" EntitySet="Stay" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StayRoom_Room" Association="Self.FK_StayRoom_Room">
+            <End Role="Room" EntitySet="Room" />
+            <End Role="StayRoom" EntitySet="StayRoom" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StayRoom_Stay" Association="Self.FK_StayRoom_Stay">
+            <End Role="Stay" EntitySet="Stay" />
+            <End Role="StayRoom" EntitySet="StayRoom" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StayService_Service" Association="Self.FK_StayService_Service">
+            <End Role="Service" EntitySet="Service" />
+            <End Role="StayService" EntitySet="StayService" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StayService_Stay" Association="Self.FK_StayService_Stay">
+            <End Role="Stay" EntitySet="Stay" />
+            <End Role="StayService" EntitySet="StayService" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="HotelUytModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="CleaningAssignment">
+          <Key>
+            <PropertyRef Name="CleaningAssignmentID" />
+          </Key>
+          <Property Name="CleaningAssignmentID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="WorkDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="FloorID" Type="Int32" Nullable="false" />
+          <Property Name="StaffID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Floor" Relationship="Self.FK_Cleaning_Floor" FromRole="CleaningAssignment" ToRole="Floor" />
+          <NavigationProperty Name="Staff" Relationship="Self.FK_Cleaning_Staff" FromRole="CleaningAssignment" ToRole="Staff" />
+        </EntityType>
+        <EntityType Name="Floor">
+          <Key>
+            <PropertyRef Name="FloorID" />
+          </Key>
+          <Property Name="FloorID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FloorNo" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="CleaningAssignment" Relationship="Self.FK_Cleaning_Floor" FromRole="Floor" ToRole="CleaningAssignment" />
+          <NavigationProperty Name="Room" Relationship="Self.FK_Room_Floor" FromRole="Floor" ToRole="Room" />
+        </EntityType>
+        <EntityType Name="Guest">
+          <Key>
+            <PropertyRef Name="GuestID" />
+          </Key>
+          <Property Name="GuestID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FullName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Stay" Relationship="Self.FK_Stay_Guest" FromRole="Guest" ToRole="Stay" />
+        </EntityType>
+        <EntityType Name="Room">
+          <Key>
+            <PropertyRef Name="RoomID" />
+          </Key>
+          <Property Name="RoomID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RoomNumber" Type="Int32" Nullable="false" />
+          <Property Name="FloorID" Type="Int32" Nullable="false" />
+          <Property Name="RoomCategoryID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Floor" Relationship="Self.FK_Room_Floor" FromRole="Room" ToRole="Floor" />
+          <NavigationProperty Name="RoomCategory" Relationship="Self.FK_Room_Category" FromRole="Room" ToRole="RoomCategory" />
+          <NavigationProperty Name="RoomStatusSnapshot" Relationship="Self.FK_Snapshot_Room" FromRole="Room" ToRole="RoomStatusSnapshot" />
+          <NavigationProperty Name="StayRoom" Relationship="Self.FK_StayRoom_Room" FromRole="Room" ToRole="StayRoom" />
+        </EntityType>
+        <EntityType Name="RoomCategory">
+          <Key>
+            <PropertyRef Name="RoomCategoryID" />
+          </Key>
+          <Property Name="RoomCategoryID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CategoryName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Room" Relationship="Self.FK_Room_Category" FromRole="RoomCategory" ToRole="Room" />
+          <NavigationProperty Name="Stay" Relationship="Self.FK_Stay_Category" FromRole="RoomCategory" ToRole="Stay" />
+        </EntityType>
+        <EntityType Name="RoomStatus">
+          <Key>
+            <PropertyRef Name="RoomStatusID" />
+          </Key>
+          <Property Name="RoomStatusID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="StatusName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="RoomStatusSnapshot" Relationship="Self.FK_Snapshot_Status" FromRole="RoomStatus" ToRole="RoomStatusSnapshot" />
+        </EntityType>
+        <EntityType Name="RoomStatusSnapshot">
+          <Key>
+            <PropertyRef Name="RoomStatusSnapshotID" />
+          </Key>
+          <Property Name="RoomStatusSnapshotID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SnapshotDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="RoomID" Type="Int32" Nullable="false" />
+          <Property Name="RoomStatusID" Type="Int32" Nullable="false" />
+          <Property Name="PlannedCheckoutDate" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="Room" Relationship="Self.FK_Snapshot_Room" FromRole="RoomStatusSnapshot" ToRole="Room" />
+          <NavigationProperty Name="RoomStatus" Relationship="Self.FK_Snapshot_Status" FromRole="RoomStatusSnapshot" ToRole="RoomStatus" />
+        </EntityType>
+        <EntityType Name="Staff">
+          <Key>
+            <PropertyRef Name="StaffID" />
+          </Key>
+          <Property Name="StaffID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FullName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="CleaningAssignment" Relationship="Self.FK_Cleaning_Staff" FromRole="Staff" ToRole="CleaningAssignment" />
+        </EntityType>
+        <EntityType Name="Stay">
+          <Key>
+            <PropertyRef Name="StayID" />
+          </Key>
+          <Property Name="StayID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GuestID" Type="Int32" Nullable="false" />
+          <Property Name="RoomCategoryID" Type="Int32" />
+          <Property Name="CheckInDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="CheckOutDate" Type="DateTime" Precision="0" />
+          <Property Name="SourceTag" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CheckOutDateKey" Type="DateTime" Nullable="false" annotation:StoreGeneratedPattern="Computed" Precision="0" />
+          <Property Name="RoomCategoryKey" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Computed" />
+          <NavigationProperty Name="Guest" Relationship="Self.FK_Stay_Guest" FromRole="Stay" ToRole="Guest" />
+          <NavigationProperty Name="RoomCategory" Relationship="Self.FK_Stay_Category" FromRole="Stay" ToRole="RoomCategory" />
+          <NavigationProperty Name="StayPaymentSummary" Relationship="Self.FK_Payment_Stay" FromRole="Stay" ToRole="StayPaymentSummary" />
+          <NavigationProperty Name="StayRoom" Relationship="Self.FK_StayRoom_Stay" FromRole="Stay" ToRole="StayRoom" />
+          <NavigationProperty Name="StayService" Relationship="HotelUytModel.FK_StayService_Stay" FromRole="Stay" ToRole="StayService" />
+        </EntityType>
+        <EntityType Name="StayPaymentSummary">
+          <Key>
+            <PropertyRef Name="StayPaymentSummaryID" />
+          </Key>
+          <Property Name="StayPaymentSummaryID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="StayID" Type="Int32" Nullable="false" />
+          <Property Name="AmountDue" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="AmountPaid" Type="Decimal" Precision="18" Scale="2" />
+          <NavigationProperty Name="Stay" Relationship="Self.FK_Payment_Stay" FromRole="StayPaymentSummary" ToRole="Stay" />
+        </EntityType>
+        <EntityType Name="StayRoom">
+          <Key>
+            <PropertyRef Name="StayRoomID" />
+          </Key>
+          <Property Name="StayRoomID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="StayID" Type="Int32" Nullable="false" />
+          <Property Name="RoomID" Type="Int32" Nullable="false" />
+          <Property Name="AssignedFrom" Type="DateTime" Precision="0" />
+          <Property Name="AssignedTo" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="Room" Relationship="Self.FK_StayRoom_Room" FromRole="StayRoom" ToRole="Room" />
+          <NavigationProperty Name="Stay" Relationship="Self.FK_StayRoom_Stay" FromRole="StayRoom" ToRole="Stay" />
+        </EntityType>
+        <EntityType Name="UserAccount">
+          <Key>
+            <PropertyRef Name="UserId" />
+          </Key>
+          <Property Name="UserId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="PasswordHash" Type="Binary" MaxLength="64" FixedLength="false" Nullable="false" />
+          <Property Name="PasswordSalt" Type="Binary" MaxLength="16" FixedLength="false" Nullable="false" />
+          <Property Name="Role" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="IsBlocked" Type="Boolean" Nullable="false" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="7" />
+        </EntityType>
+        <Association Name="FK_Cleaning_Floor">
+          <End Role="Floor" Type="Self.Floor" Multiplicity="1" />
+          <End Role="CleaningAssignment" Type="Self.CleaningAssignment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Floor">
+              <PropertyRef Name="FloorID" />
+            </Principal>
+            <Dependent Role="CleaningAssignment">
+              <PropertyRef Name="FloorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Cleaning_Staff">
+          <End Role="Staff" Type="Self.Staff" Multiplicity="1" />
+          <End Role="CleaningAssignment" Type="Self.CleaningAssignment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Staff">
+              <PropertyRef Name="StaffID" />
+            </Principal>
+            <Dependent Role="CleaningAssignment">
+              <PropertyRef Name="StaffID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Room_Floor">
+          <End Role="Floor" Type="Self.Floor" Multiplicity="1" />
+          <End Role="Room" Type="Self.Room" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Floor">
+              <PropertyRef Name="FloorID" />
+            </Principal>
+            <Dependent Role="Room">
+              <PropertyRef Name="FloorID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Stay_Guest">
+          <End Role="Guest" Type="Self.Guest" Multiplicity="1" />
+          <End Role="Stay" Type="Self.Stay" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Guest">
+              <PropertyRef Name="GuestID" />
+            </Principal>
+            <Dependent Role="Stay">
+              <PropertyRef Name="GuestID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Room_Category">
+          <End Role="RoomCategory" Type="Self.RoomCategory" Multiplicity="1" />
+          <End Role="Room" Type="Self.Room" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RoomCategory">
+              <PropertyRef Name="RoomCategoryID" />
+            </Principal>
+            <Dependent Role="Room">
+              <PropertyRef Name="RoomCategoryID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Snapshot_Room">
+          <End Role="Room" Type="Self.Room" Multiplicity="1" />
+          <End Role="RoomStatusSnapshot" Type="Self.RoomStatusSnapshot" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Room">
+              <PropertyRef Name="RoomID" />
+            </Principal>
+            <Dependent Role="RoomStatusSnapshot">
+              <PropertyRef Name="RoomID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StayRoom_Room">
+          <End Role="Room" Type="Self.Room" Multiplicity="1" />
+          <End Role="StayRoom" Type="Self.StayRoom" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Room">
+              <PropertyRef Name="RoomID" />
+            </Principal>
+            <Dependent Role="StayRoom">
+              <PropertyRef Name="RoomID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Stay_Category">
+          <End Role="RoomCategory" Type="Self.RoomCategory" Multiplicity="0..1" />
+          <End Role="Stay" Type="Self.Stay" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RoomCategory">
+              <PropertyRef Name="RoomCategoryID" />
+            </Principal>
+            <Dependent Role="Stay">
+              <PropertyRef Name="RoomCategoryID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Snapshot_Status">
+          <End Role="RoomStatus" Type="Self.RoomStatus" Multiplicity="1" />
+          <End Role="RoomStatusSnapshot" Type="Self.RoomStatusSnapshot" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RoomStatus">
+              <PropertyRef Name="RoomStatusID" />
+            </Principal>
+            <Dependent Role="RoomStatusSnapshot">
+              <PropertyRef Name="RoomStatusID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Payment_Stay">
+          <End Role="Stay" Type="Self.Stay" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="StayPaymentSummary" Type="Self.StayPaymentSummary" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Stay">
+              <PropertyRef Name="StayID" />
+            </Principal>
+            <Dependent Role="StayPaymentSummary">
+              <PropertyRef Name="StayID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StayRoom_Stay">
+          <End Role="Stay" Type="Self.Stay" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="StayRoom" Type="Self.StayRoom" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Stay">
+              <PropertyRef Name="StayID" />
+            </Principal>
+            <Dependent Role="StayRoom">
+              <PropertyRef Name="StayID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="HotelUytEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="CleaningAssignment" EntityType="Self.CleaningAssignment" />
+          <EntitySet Name="Floor" EntityType="Self.Floor" />
+          <EntitySet Name="Guest" EntityType="Self.Guest" />
+          <EntitySet Name="Room" EntityType="Self.Room" />
+          <EntitySet Name="RoomCategory" EntityType="Self.RoomCategory" />
+          <EntitySet Name="RoomStatus" EntityType="Self.RoomStatus" />
+          <EntitySet Name="RoomStatusSnapshot" EntityType="Self.RoomStatusSnapshot" />
+          <EntitySet Name="Staff" EntityType="Self.Staff" />
+          <EntitySet Name="Stay" EntityType="Self.Stay" />
+          <EntitySet Name="StayPaymentSummary" EntityType="Self.StayPaymentSummary" />
+          <EntitySet Name="StayRoom" EntityType="Self.StayRoom" />
+          <EntitySet Name="UserAccount" EntityType="Self.UserAccount" />
+          <AssociationSet Name="FK_Cleaning_Floor" Association="Self.FK_Cleaning_Floor">
+            <End Role="Floor" EntitySet="Floor" />
+            <End Role="CleaningAssignment" EntitySet="CleaningAssignment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Cleaning_Staff" Association="Self.FK_Cleaning_Staff">
+            <End Role="Staff" EntitySet="Staff" />
+            <End Role="CleaningAssignment" EntitySet="CleaningAssignment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Room_Floor" Association="Self.FK_Room_Floor">
+            <End Role="Floor" EntitySet="Floor" />
+            <End Role="Room" EntitySet="Room" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Stay_Guest" Association="Self.FK_Stay_Guest">
+            <End Role="Guest" EntitySet="Guest" />
+            <End Role="Stay" EntitySet="Stay" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Room_Category" Association="Self.FK_Room_Category">
+            <End Role="RoomCategory" EntitySet="RoomCategory" />
+            <End Role="Room" EntitySet="Room" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Snapshot_Room" Association="Self.FK_Snapshot_Room">
+            <End Role="Room" EntitySet="Room" />
+            <End Role="RoomStatusSnapshot" EntitySet="RoomStatusSnapshot" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StayRoom_Room" Association="Self.FK_StayRoom_Room">
+            <End Role="Room" EntitySet="Room" />
+            <End Role="StayRoom" EntitySet="StayRoom" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Stay_Category" Association="Self.FK_Stay_Category">
+            <End Role="RoomCategory" EntitySet="RoomCategory" />
+            <End Role="Stay" EntitySet="Stay" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Snapshot_Status" Association="Self.FK_Snapshot_Status">
+            <End Role="RoomStatus" EntitySet="RoomStatus" />
+            <End Role="RoomStatusSnapshot" EntitySet="RoomStatusSnapshot" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Payment_Stay" Association="Self.FK_Payment_Stay">
+            <End Role="Stay" EntitySet="Stay" />
+            <End Role="StayPaymentSummary" EntitySet="StayPaymentSummary" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StayRoom_Stay" Association="Self.FK_StayRoom_Stay">
+            <End Role="Stay" EntitySet="Stay" />
+            <End Role="StayRoom" EntitySet="StayRoom" />
+          </AssociationSet>
+          <EntitySet Name="Service" EntityType="HotelUytModel.Service" />
+          <EntitySet Name="StayService" EntityType="HotelUytModel.StayService" />
+          <AssociationSet Name="FK_StayService_Service" Association="HotelUytModel.FK_StayService_Service">
+            <End Role="Service" EntitySet="Service" />
+            <End Role="StayService" EntitySet="StayService" />
+          </AssociationSet>
+          <AssociationSet Name="FK_StayService_Stay" Association="HotelUytModel.FK_StayService_Stay">
+            <End Role="Stay" EntitySet="Stay" />
+            <End Role="StayService" EntitySet="StayService" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Service">
+          <Key>
+            <PropertyRef Name="ServiceID" />
+          </Key>
+          <Property Name="ServiceID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ServiceName" Type="String" Nullable="false" MaxLength="120" FixedLength="false" Unicode="true" />
+          <Property Name="Unit" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Price" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Description" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="StayService" Relationship="HotelUytModel.FK_StayService_Service" FromRole="Service" ToRole="StayService" />
+        </EntityType>
+        <EntityType Name="StayService">
+          <Key>
+            <PropertyRef Name="StayServiceID" />
+          </Key>
+          <Property Name="StayServiceID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="StayID" Type="Int32" Nullable="false" />
+          <Property Name="ServiceID" Type="Int32" Nullable="false" />
+          <Property Name="Quantity" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+          <Property Name="UnitPrice" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+          <Property Name="UsedAt" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Notes" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="LineTotal" Type="Decimal" Precision="21" Scale="4" annotation:StoreGeneratedPattern="Computed" />
+          <NavigationProperty Name="Service" Relationship="HotelUytModel.FK_StayService_Service" FromRole="StayService" ToRole="Service" />
+          <NavigationProperty Name="Stay" Relationship="HotelUytModel.FK_StayService_Stay" FromRole="StayService" ToRole="Stay" />
+        </EntityType>
+        <Association Name="FK_StayService_Service">
+          <End Type="HotelUytModel.Service" Role="Service" Multiplicity="1" />
+          <End Type="HotelUytModel.StayService" Role="StayService" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Service">
+              <PropertyRef Name="ServiceID" />
+            </Principal>
+            <Dependent Role="StayService">
+              <PropertyRef Name="ServiceID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_StayService_Stay">
+          <End Type="HotelUytModel.Stay" Role="Stay" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="HotelUytModel.StayService" Role="StayService" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Stay">
+              <PropertyRef Name="StayID" />
+            </Principal>
+            <Dependent Role="StayService">
+              <PropertyRef Name="StayID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище HotelUytModelContainer" CdmEntityContainer="HotelUytEntities">
+          <EntitySetMapping Name="CleaningAssignment">
+            <EntityTypeMapping TypeName="HotelUytModel.CleaningAssignment">
+              <MappingFragment StoreEntitySet="CleaningAssignment">
+                <ScalarProperty Name="CleaningAssignmentID" ColumnName="CleaningAssignmentID" />
+                <ScalarProperty Name="WorkDate" ColumnName="WorkDate" />
+                <ScalarProperty Name="FloorID" ColumnName="FloorID" />
+                <ScalarProperty Name="StaffID" ColumnName="StaffID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Floor">
+            <EntityTypeMapping TypeName="HotelUytModel.Floor">
+              <MappingFragment StoreEntitySet="Floor">
+                <ScalarProperty Name="FloorID" ColumnName="FloorID" />
+                <ScalarProperty Name="FloorNo" ColumnName="FloorNo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Guest">
+            <EntityTypeMapping TypeName="HotelUytModel.Guest">
+              <MappingFragment StoreEntitySet="Guest">
+                <ScalarProperty Name="GuestID" ColumnName="GuestID" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Room">
+            <EntityTypeMapping TypeName="HotelUytModel.Room">
+              <MappingFragment StoreEntitySet="Room">
+                <ScalarProperty Name="RoomID" ColumnName="RoomID" />
+                <ScalarProperty Name="RoomNumber" ColumnName="RoomNumber" />
+                <ScalarProperty Name="FloorID" ColumnName="FloorID" />
+                <ScalarProperty Name="RoomCategoryID" ColumnName="RoomCategoryID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RoomCategory">
+            <EntityTypeMapping TypeName="HotelUytModel.RoomCategory">
+              <MappingFragment StoreEntitySet="RoomCategory">
+                <ScalarProperty Name="RoomCategoryID" ColumnName="RoomCategoryID" />
+                <ScalarProperty Name="CategoryName" ColumnName="CategoryName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RoomStatus">
+            <EntityTypeMapping TypeName="HotelUytModel.RoomStatus">
+              <MappingFragment StoreEntitySet="RoomStatus">
+                <ScalarProperty Name="RoomStatusID" ColumnName="RoomStatusID" />
+                <ScalarProperty Name="StatusName" ColumnName="StatusName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RoomStatusSnapshot">
+            <EntityTypeMapping TypeName="HotelUytModel.RoomStatusSnapshot">
+              <MappingFragment StoreEntitySet="RoomStatusSnapshot">
+                <ScalarProperty Name="RoomStatusSnapshotID" ColumnName="RoomStatusSnapshotID" />
+                <ScalarProperty Name="SnapshotDate" ColumnName="SnapshotDate" />
+                <ScalarProperty Name="RoomID" ColumnName="RoomID" />
+                <ScalarProperty Name="RoomStatusID" ColumnName="RoomStatusID" />
+                <ScalarProperty Name="PlannedCheckoutDate" ColumnName="PlannedCheckoutDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Staff">
+            <EntityTypeMapping TypeName="HotelUytModel.Staff">
+              <MappingFragment StoreEntitySet="Staff">
+                <ScalarProperty Name="StaffID" ColumnName="StaffID" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Stay">
+            <EntityTypeMapping TypeName="HotelUytModel.Stay">
+              <MappingFragment StoreEntitySet="Stay">
+                <ScalarProperty Name="StayID" ColumnName="StayID" />
+                <ScalarProperty Name="GuestID" ColumnName="GuestID" />
+                <ScalarProperty Name="RoomCategoryID" ColumnName="RoomCategoryID" />
+                <ScalarProperty Name="CheckInDate" ColumnName="CheckInDate" />
+                <ScalarProperty Name="CheckOutDate" ColumnName="CheckOutDate" />
+                <ScalarProperty Name="SourceTag" ColumnName="SourceTag" />
+                <ScalarProperty Name="CheckOutDateKey" ColumnName="CheckOutDateKey" />
+                <ScalarProperty Name="RoomCategoryKey" ColumnName="RoomCategoryKey" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="StayPaymentSummary">
+            <EntityTypeMapping TypeName="HotelUytModel.StayPaymentSummary">
+              <MappingFragment StoreEntitySet="StayPaymentSummary">
+                <ScalarProperty Name="StayPaymentSummaryID" ColumnName="StayPaymentSummaryID" />
+                <ScalarProperty Name="StayID" ColumnName="StayID" />
+                <ScalarProperty Name="AmountDue" ColumnName="AmountDue" />
+                <ScalarProperty Name="AmountPaid" ColumnName="AmountPaid" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="StayRoom">
+            <EntityTypeMapping TypeName="HotelUytModel.StayRoom">
+              <MappingFragment StoreEntitySet="StayRoom">
+                <ScalarProperty Name="StayRoomID" ColumnName="StayRoomID" />
+                <ScalarProperty Name="StayID" ColumnName="StayID" />
+                <ScalarProperty Name="RoomID" ColumnName="RoomID" />
+                <ScalarProperty Name="AssignedFrom" ColumnName="AssignedFrom" />
+                <ScalarProperty Name="AssignedTo" ColumnName="AssignedTo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UserAccount">
+            <EntityTypeMapping TypeName="HotelUytModel.UserAccount">
+              <MappingFragment StoreEntitySet="UserAccount">
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="Login" ColumnName="Login" />
+                <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
+                <ScalarProperty Name="PasswordSalt" ColumnName="PasswordSalt" />
+                <ScalarProperty Name="Role" ColumnName="Role" />
+                <ScalarProperty Name="IsBlocked" ColumnName="IsBlocked" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Service">
+            <EntityTypeMapping TypeName="HotelUytModel.Service">
+              <MappingFragment StoreEntitySet="Service">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="Unit" ColumnName="Unit" />
+                <ScalarProperty Name="ServiceName" ColumnName="ServiceName" />
+                <ScalarProperty Name="ServiceID" ColumnName="ServiceID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="StayService">
+            <EntityTypeMapping TypeName="HotelUytModel.StayService">
+              <MappingFragment StoreEntitySet="StayService">
+                <ScalarProperty Name="LineTotal" ColumnName="LineTotal" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="Notes" ColumnName="Notes" />
+                <ScalarProperty Name="UsedAt" ColumnName="UsedAt" />
+                <ScalarProperty Name="UnitPrice" ColumnName="UnitPrice" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="ServiceID" ColumnName="ServiceID" />
+                <ScalarProperty Name="StayID" ColumnName="StayID" />
+                <ScalarProperty Name="StayServiceID" ColumnName="StayServiceID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

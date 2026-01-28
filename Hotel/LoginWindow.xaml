@@ -1,0 +1,69 @@
+﻿<Window x:Class="Hotel.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Авторизация"
+        Width="460" Height="380"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="{StaticResource BgAppBrush}">
+
+    <Grid>
+        <Border Style="{StaticResource Card}"
+                Width="380"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Padding="26">
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Заголовок -->
+                <StackPanel Grid.Row="0" Margin="0,0,0,14">
+                    <TextBlock Text="Вход в систему" Style="{StaticResource H1}"/>
+                    <TextBlock Text="Введите логин и пароль" Style="{StaticResource Muted}" Margin="0,8,0,0"/>
+                </StackPanel>
+
+                <!-- Логин -->
+                <StackPanel Grid.Row="1">
+                    <TextBlock Text="Логин" Foreground="#374151"/>
+                    <TextBox x:Name="LoginBox" Style="{StaticResource Input}" Margin="0,6,0,14"/>
+                </StackPanel>
+
+                <!-- Пароль -->
+                <StackPanel Grid.Row="2">
+                    <TextBlock Text="Пароль" Foreground="#374151"/>
+                    <PasswordBox x:Name="PasswordBox" Style="{StaticResource Input}" Margin="0,6,0,0"/>
+                </StackPanel>
+
+                <!-- Ошибка -->
+                <Border Grid.Row="3"
+                        Background="#FEF2F2"
+                        BorderBrush="#FECACA"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="10"
+                        Margin="0,14,0,0"
+                        Visibility="Collapsed"
+                        x:Name="ErrorPanel">
+                    <TextBlock x:Name="ErrorText"
+                               Foreground="#B91C1C"
+                               TextWrapping="Wrap"/>
+                </Border>
+
+                <!-- Кнопка -->
+                <Button Grid.Row="4"
+                        Content="Войти"
+                        Style="{StaticResource BtnPrimary}"
+                        Margin="0,16,0,0"
+                        Click="Login_Click"
+                        IsDefault="True"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,29 @@
+﻿<Page x:Class="Hotel.ClientsDuePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="Transparent">
+    <Grid Margin="22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="14"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="Клиенты: сумма к оплате" Style="{StaticResource H1}"/>
+            <TextBlock Text="Данные из базы: проживание + начисления (StayPaymentSummary)."
+                       Style="{StaticResource Muted}" Margin="0,10,0,0"/>
+        </StackPanel>
+
+        <DataGrid Grid.Row="2" x:Name="Grid" Style="{StaticResource NiceGrid}" IsReadOnly="True" MouseDoubleClick="Grid_MouseDoubleClick">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Клиент" Binding="{Binding FullName}" Width="*"/>
+                <DataGridTextColumn Header="Заезд" Binding="{Binding CheckInDate}" Width="120"/>
+                <DataGridTextColumn Header="Выезд" Binding="{Binding CheckOutDate}" Width="120"/>
+                <DataGridTextColumn Header="К оплате" Binding="{Binding AmountDue}" Width="110"/>
+                <DataGridTextColumn Header="Оплачено" Binding="{Binding AmountPaid}" Width="110"/>
+              <DataGridTextColumn Header="Долг" Binding="{Binding Balance}" Width="110"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Page>

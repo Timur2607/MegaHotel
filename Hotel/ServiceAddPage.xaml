@@ -1,0 +1,75 @@
+﻿<Page x:Class="Hotel.ServiceAddPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="Transparent">
+    <Grid Margin="22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="14"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="Добавление услуги" Style="{StaticResource H1}"/>
+            <TextBlock Text="Выберите клиента, заселение, услугу и количество."
+                       Style="{StaticResource Muted}" Margin="0,10,0,0"/>
+        </StackPanel>
+
+        <Border Grid.Row="2" Style="{StaticResource Card}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Клиент"/>
+                <ComboBox x:Name="GuestBox" Grid.Row="1" Height="38" Margin="0,6,0,14"
+                          SelectionChanged="GuestBox_SelectionChanged"
+                          DisplayMemberPath="FullName" SelectedValuePath="GuestID"/>
+
+                <TextBlock Grid.Row="2" Text="Заселение (Stay)"/>
+                <ComboBox x:Name="StayBox" Grid.Row="3" Height="38" Margin="0,6,0,14"
+                          DisplayMemberPath="Caption" SelectedValuePath="StayID"/>
+
+                <TextBlock Grid.Row="4" Text="Услуга"/>
+                <ComboBox x:Name="ServiceBox" Grid.Row="5" Height="38" Margin="0,6,0,14"
+                          SelectionChanged="ServiceBox_SelectionChanged"
+                          DisplayMemberPath="ServiceName" SelectedValuePath="ServiceID"/>
+
+                <Grid Grid.Row="6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="14"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Количество"/>
+                        <TextBox x:Name="QtyBox" Style="{StaticResource Input}" Height="38" Margin="0,6,0,0"
+                                 Text="1"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Дата оказания"/>
+                        <DatePicker x:Name="UsedAtPicker" Height="38" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Grid.Row="7" x:Name="PriceHint" Style="{StaticResource Muted}" Margin="0,14,0,0"/>
+
+                <StackPanel Grid.Row="8" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+                    <Button Content="Сохранить" Width="140" Style="{StaticResource BtnPrimary}" Click="Save_Click"/>
+                    <Button Content="Назад" Width="120" Margin="10,0,0,0" Style="{StaticResource BtnSecondary}"
+                            Click="Back_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>
