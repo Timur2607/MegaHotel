@@ -12,7 +12,7 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <!-- Sidebar -->
+        
         <Border Grid.Column="0" Style="{StaticResource Card}" Padding="14">
             <DockPanel LastChildFill="True">
 
@@ -31,30 +31,35 @@
                             Margin="0,8,0,0"
                             Click="Profile_Click"/>
 
-                    <Separator Margin="0,14,0,14"/>
+                    <Button x:Name="MyHistoryBtn"
+        Content="Мои бронирования и услуги"
+        Style="{StaticResource NavButton}"
+        Click="MyHistory_Click"/>
 
-                    <Button Content="Бронирования"
+                    
+
+                    <Button Content="Бронирования" x:Name="BookingsBtn"
                             Style="{StaticResource NavButton}"
                             Click="Bookings_Click"/>
 
-                    <Button Content="Клиенты (к оплате)"
+                    <Button Content="Клиенты (к оплате)" x:Name="ClientsBtn"
                             Style="{StaticResource NavButton}"
                             Margin="0,8,0,0"
                             Click="Clients_Click"/>
 
-                    <Button Content="Услуги клиентов"
+                    <Button Content="Услуги клиентов" x:Name="ServicesBtn"
         Style="{StaticResource NavButton}"
         Margin="0,8,0,0"
         Click="Services_Click"/>
 
-                    <Button Content="Отчёты (ADR/Загрузка)"
+                    <Button Content="Отчёты (ADR/Загрузка)" Name="KpiBtn"
                             Style="{StaticResource NavButton}"
                             Margin="0,8,0,0"
                             Click="Kpi_Click"/>
 
-                    <Separator Margin="0,14,0,14"/>
+                    
 
-                    <!-- Только для администратора -->
+                    
                     <Button x:Name="UsersBtn"
                             Content="Пользователи"
                             Style="{StaticResource NavButton}"
@@ -69,7 +74,7 @@
             </DockPanel>
         </Border>
 
-        <!-- Content -->
+        
         <Border Grid.Column="2" Style="{StaticResource Card}" Padding="0">
             <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
         </Border>

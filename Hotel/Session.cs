@@ -8,5 +8,8 @@ namespace Hotel
 
         public static bool IsAdmin =>
             CurrentUser != null && CurrentUser.Role == "Администратор";
+
+        public static bool IsClient =>
+            CurrentUser != null && CurrentUser.Role == "Клиент";
     }
 }

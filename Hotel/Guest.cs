@@ -17,11 +17,13 @@ namespace Hotel
         public Guest()
         {
             this.Stay = new HashSet<Stay>();
+            this.UserAccount = new HashSet<UserAccount>();
         }
     
         public int GuestID { get; set; }
         public string FullName { get; set; }
     
         public virtual ICollection<Stay> Stay { get; set; }
+        public virtual ICollection<UserAccount> UserAccount { get; set; }
     }
 }

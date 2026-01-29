@@ -33,12 +33,12 @@ namespace Hotel
 
             using (var db = new HotelUytEntities())
             {
-                // 1) Забираем данные ПРОСТО
+                
                 var stays = db.Stay.ToList();
                 var cats = db.RoomCategory.ToList()
                     .ToDictionary(c => c.RoomCategoryID, c => c.CategoryName);
 
-                // 2) Фильтр по периоду — в памяти (без DbFunctions)
+               
                 if (from.HasValue && to.HasValue)
                 {
                     var start = from.Value.Date;
@@ -50,7 +50,7 @@ namespace Hotel
                         .ToList();
                 }
 
-                // 3) Проекция для грида
+                
                 var data = stays
                     .OrderByDescending(s => s.StayID)
                     .Select(s => new
@@ -109,7 +109,7 @@ namespace Hotel
                 return;
             }
 
-            // Достаём StayID из анонимного объекта через reflection (самый простой способ)
+            
             var stayIdProp = Grid.SelectedItem.GetType().GetProperty("BookingNo");
             int stayId = (int)stayIdProp.GetValue(Grid.SelectedItem);
 
@@ -117,7 +117,7 @@ namespace Hotel
             {
                 using (var db = new HotelUytEntities())
                 {
-                    // ВАЖНО: RemoveRange у тебя нет — удаляем через foreach
+                    
                     foreach (var x in db.StayRoom.Where(x => x.StayID == stayId).ToList())
                         db.StayRoom.Remove(x);
 

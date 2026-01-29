@@ -21,5 +21,8 @@ namespace Hotel
         public string Role { get; set; }
         public bool IsBlocked { get; set; }
         public System.DateTime CreatedAt { get; set; }
+        public Nullable<int> GuestID { get; set; }
+    
+        public virtual Guest Guest { get; set; }
     }
 }

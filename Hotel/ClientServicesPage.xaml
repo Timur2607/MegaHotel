@@ -96,7 +96,7 @@ SelectionMode="Single">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="ID" Binding="{Binding StayServiceID}" Width="70"/>
 
-                <!-- КЛИКАБЕЛЬНЫЙ "Клиент" -->
+               
                 <DataGridTemplateColumn Header="Клиент" Width="*">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>

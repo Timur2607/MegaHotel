@@ -32,7 +32,7 @@ namespace Hotel
 
             using (var db = new HotelUytEntities())
             {
-                // берём заселения гостя
+                
                 var stays = db.Stay
                     .Where(s => s.GuestID == guestId)
                     .OrderByDescending(s => s.CheckInDate)

@@ -13,7 +13,7 @@ namespace Hotel
             InitializeComponent();
             HideErr();
 
-            // дефолт: текущий месяц
+            
             var now = DateTime.Today;
             FromDate.SelectedDate = new DateTime(now.Year, now.Month, 1);
             ToDate.SelectedDate = new DateTime(now.Year, now.Month, DateTime.DaysInMonth(now.Year, now.Month));
@@ -37,6 +37,17 @@ namespace Hotel
             ErrPanel.Visibility = Visibility.Collapsed;
         }
 
+        private static bool IsLodgingServiceName(string name)
+        {
+            if (string.IsNullOrWhiteSpace(name)) return false;
+
+            
+            return name.IndexOf("прож", StringComparison.OrdinalIgnoreCase) >= 0
+                || name.IndexOf("ноч", StringComparison.OrdinalIgnoreCase) >= 0
+                || name.IndexOf("размещ", StringComparison.OrdinalIgnoreCase) >= 0
+                || name.IndexOf("room", StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
         private void Calc_Click(object sender, RoutedEventArgs e)
         {
             HideErr();
@@ -55,7 +66,7 @@ namespace Hotel
                 return;
             }
 
-            // период для ночей: [from, to+1)
+            
             var periodStart = from;
             var periodEndExclusive = to.AddDays(1);
 
@@ -72,25 +83,48 @@ namespace Hotel
                 {
                     int totalRooms = db.Room.Count();
 
-                    // Кол-во комнат по Stay (если нет StayRoom, считаем как 1)
+                    
                     var roomsByStay = db.StayRoom
                         .GroupBy(x => x.StayID)
                         .Select(g => new { StayID = g.Key, Rooms = g.Count() })
                         .ToList()
                         .ToDictionary(x => x.StayID, x => x.Rooms);
 
-                    // Суммы к оплате по Stay
-                    var payByStay = db.StayPaymentSummary
-    .Select(p => new { p.StayID, p.AmountDue })
-    .ToList()
-    .ToDictionary(x => x.StayID, x => x.AmountDue ?? 0m);
-
+                    
                     var stays = db.Stay
-    .Where(s => s.CheckOutDate != null
-             && s.CheckOutDate > periodStart
-             && s.CheckInDate < periodEndExclusive)
-    .Select(s => new { s.StayID, s.CheckInDate, s.CheckOutDate })
-    .ToList();
+                        .Where(s => s.CheckOutDate != null
+                                 && s.CheckOutDate > periodStart
+                                 && s.CheckInDate < periodEndExclusive)
+                        .Select(s => new { s.StayID, s.CheckInDate, s.CheckOutDate })
+                        .ToList();
+
+                    var stayIds = stays.Select(s => s.StayID).ToList();
+
+                    
+                    var services = db.StayService
+                        .Where(x => stayIds.Contains(x.StayID))
+                        .Select(x => new
+                        {
+                            x.StayID,
+                            x.UsedAt,
+                            LineTotal = (decimal?)(x.LineTotal ?? (x.Quantity * x.UnitPrice)),
+                            ServiceName = x.Service.ServiceName
+                        })
+                        .ToList();
+
+                    
+                    var lodgingTotalByStay = services
+                        .Where(r => IsLodgingServiceName(r.ServiceName))
+                        .GroupBy(r => r.StayID)
+                        .ToDictionary(g => g.Key, g => g.Sum(r => r.LineTotal ?? 0m));
+
+                    
+                    var otherInPeriodByStay = services
+                        .Where(r => !IsLodgingServiceName(r.ServiceName)
+                                 && r.UsedAt.Date >= periodStart
+                                 && r.UsedAt.Date < periodEndExclusive)
+                        .GroupBy(r => r.StayID)
+                        .ToDictionary(g => g.Key, g => g.Sum(r => r.LineTotal ?? 0m));
 
                     decimal revenue = 0m;
                     long soldRoomNights = 0;
@@ -98,9 +132,9 @@ namespace Hotel
                     foreach (var s in stays)
                     {
                         var checkIn = s.CheckInDate.Date;
-                        var checkOut = s.CheckOutDate.Value.Date; // <-- важно // выезд как конец (не включаем)
+                        var checkOut = s.CheckOutDate.Value.Date; 
 
-                        // пересечение ночей
+                        
                         var overlapStart = checkIn > periodStart ? checkIn : periodStart;
                         var overlapEnd = checkOut < periodEndExclusive ? checkOut : periodEndExclusive;
 
@@ -114,19 +148,24 @@ namespace Hotel
                         long roomNights = (long)overlapNights * roomsCount;
                         soldRoomNights += roomNights;
 
-                        decimal amountDue = payByStay.TryGetValue(s.StayID, out var due) ? due : 0m;
-                        decimal allocated = amountDue * ((decimal)overlapNights / stayNightsTotal);
-                        revenue += allocated;
+                        
+                        decimal lodgingTotal = lodgingTotalByStay.TryGetValue(s.StayID, out var lt) ? lt : 0m;
+                        decimal lodgingAllocated = lodgingTotal * ((decimal)overlapNights / stayNightsTotal);
+
+                        
+                        decimal otherInPeriod = otherInPeriodByStay.TryGetValue(s.StayID, out var op) ? op : 0m;
+
+                        revenue += (lodgingAllocated + otherInPeriod);
                     }
 
-                    // ADR = revenue / sold room nights
+                   
                     decimal adr = soldRoomNights > 0 ? (revenue / soldRoomNights) : 0m;
 
-                    // Occupancy = sold room nights / (rooms * days)
+                    
                     decimal capacityRoomNights = (decimal)totalRooms * daysInPeriod;
                     decimal occ = (capacityRoomNights > 0) ? ((decimal)soldRoomNights / capacityRoomNights) : 0m;
 
-                    // UI
+                   
                     AdrText.Text = soldRoomNights > 0 ? $"{adr:N2}" : "—";
                     AdrHint.Text = $"Выручка {revenue:N2} / номер-ночи {soldRoomNights:N0}";
 
@@ -137,7 +176,7 @@ namespace Hotel
                         $"Период: {from:dd.MM.yyyy} – {to:dd.MM.yyyy} ({daysInPeriod} дн.)\n" +
                         $"Всего номеров: {totalRooms}\n" +
                         $"Продано номер-ночей: {soldRoomNights:N0}\n" +
-                        $"Выручка (пропорционально ночам): {revenue:N2}";
+                        $"Выручка (проживание пропорционально ночам + услуги по датам): {revenue:N2}";
                 }
             }
             catch (Exception ex)

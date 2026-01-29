@@ -58,7 +58,7 @@ namespace Hotel
                     db.Stay.Add(stay);
                     db.SaveChanges();
 
-                    // (опционально) можно добавить StayPaymentSummary = 0, если требуется
+                    
                 }
 
                 Nav.Go(new BookingsPage());

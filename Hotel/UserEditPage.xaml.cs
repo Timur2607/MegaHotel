@@ -27,7 +27,7 @@ namespace Hotel
             _mode = mode;
             _userId = userId;
 
-            RoleBox.ItemsSource = new[] { "Администратор", "Менеджер" };
+            RoleBox.ItemsSource = new[] { "Администратор", "Клиент" };
             RoleBox.SelectedIndex = 1;
 
             if (_mode == UserEditMode.Create)
@@ -99,14 +99,13 @@ namespace Hotel
                 {
                     var u = db.UserAccount.First(x => x.UserId == _userId.Value);
 
-                    // (опционально) запрет редактирования самого себя по роли:
-                    // if (u.UserId == Session.CurrentUser.UserId) ...
+                    
 
                     u.Login = login;
                     u.Role = role;
                     u.IsBlocked = blocked;
 
-                    // смена пароля только если ввели
+                    
                     if (!string.IsNullOrWhiteSpace(password))
                     {
                         PasswordHelper.CreateHash(password, out var hash, out var salt);

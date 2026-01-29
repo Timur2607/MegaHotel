@@ -34,7 +34,7 @@
                 <TextBlock Grid.Row="4" Text="Дата выезда"/>
                 <DatePicker x:Name="OutDate" Grid.Row="5" Height="38" Margin="0,6,0,0"/>
 
-                <!-- Номер (можно потом усложнить: фильтр по категории) -->
+                
             </Grid>
         </Border>
 

@@ -10,7 +10,7 @@ namespace Hotel
 {
     public partial class ClientServicesPage : Page
     {
-        private bool _isBinding; // чтобы не открывало редактор при ItemsSource = list
+        private bool _isBinding; 
 
         public ClientServicesPage()
         {
@@ -111,7 +111,7 @@ namespace Hotel
 
         private void GuestName_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)
         {
-            // Внутри DataGridTemplateColumn DataContext = текущая строка
+            
             if (sender is TextBlock tb && tb.DataContext != null)
             {
                 var prop = tb.DataContext.GetType().GetProperty("GuestID", BindingFlags.Public | BindingFlags.Instance);
@@ -120,7 +120,7 @@ namespace Hotel
                 int guestId = (int)prop.GetValue(tb.DataContext);
                 Nav.Go(new ClientEditPage(guestId));
 
-                e.Handled = true; // чтобы не мешать выделению/другим событиям
+                e.Handled = true; 
             }
         }
 
@@ -152,7 +152,7 @@ namespace Hotel
                     }
                 }
 
-                // обновить текущий фильтр
+                
                 Filter_Click(null, null);
             }
             catch (Exception ex)
@@ -161,17 +161,16 @@ namespace Hotel
             }
         }
 
-        // ====== ВОТ ТА САМАЯ ФИЧА ======
-        // Одинарный клик по колонке "Клиент" -> открыть редактирование клиента
+        
         private void Grid_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
             if (_isBinding) return;
 
-            // Находим DataGridCell, по которой кликнули
+            
             var cell = FindVisualParent<DataGridCell>(e.OriginalSource as DependencyObject);
             if (cell == null) return;
 
-            // Интересует только колонка "Клиент" (2-я: индекс 1)
+            
             if (cell.Column == null || cell.Column.DisplayIndex != 1) return;
 
             if (Grid.SelectedItem == null) return;

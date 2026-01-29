@@ -15,14 +15,14 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Header -->
+        
         <StackPanel Grid.Row="0">
             <TextBlock Text="Отчёты: ADR и загрузка" Style="{StaticResource H1}"/>
             <TextBlock Text="Рассчёт по выбранному периоду на основе данных БД."
                        Style="{StaticResource Muted}" Margin="0,10,0,0"/>
         </StackPanel>
 
-        <!-- Filter -->
+        
         <Border Grid.Row="2" Style="{StaticResource Card}" Padding="14">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -48,7 +48,7 @@
             </Grid>
         </Border>
 
-        <!-- Error -->
+        
         <Border Grid.Row="4" x:Name="ErrPanel"
                 Background="#FEF2F2" BorderBrush="#FECACA" BorderThickness="1"
                 CornerRadius="10" Padding="10"
@@ -56,7 +56,7 @@
             <TextBlock x:Name="ErrText" Foreground="#B91C1C" TextWrapping="Wrap"/>
         </Border>
 
-        <!-- KPI cards -->
+        
         <Grid Grid.Row="6">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
@@ -84,7 +84,7 @@
             </Border>
         </Grid>
 
-        <!-- Details -->
+        
         <Border Grid.Row="7" Style="{StaticResource Card}">
             <Grid>
                 <Grid.ColumnDefinitions>

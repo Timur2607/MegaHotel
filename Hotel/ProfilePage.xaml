@@ -17,7 +17,7 @@
                        Style="{StaticResource Muted}" Margin="0,10,0,0"/>
         </StackPanel>
 
-        <!-- Карточка с данными -->
+        
         <Border Grid.Row="2" Style="{StaticResource Card}">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -38,7 +38,7 @@
             </Grid>
         </Border>
 
-        <!-- Карточка смены пароля -->
+       
         <Border Grid.Row="4" Style="{StaticResource Card}">
             <StackPanel>
                 <TextBlock Text="Смена пароля" FontWeight="SemiBold" Foreground="{StaticResource TextMainBrush}"/>

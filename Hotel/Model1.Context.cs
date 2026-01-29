@@ -15,11 +15,19 @@ namespace Hotel
     
     public partial class HotelUytEntities : DbContext
     {
+        private static HotelUytEntities _context;
         public HotelUytEntities()
             : base("name=HotelUytEntities")
         {
         }
-    
+
+        private static HotelUytEntities getContext()
+        {
+            if (_context == null)
+                _context = new HotelUytEntities();
+            return _context;
+        }
+
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
             throw new UnintentionalCodeFirstException();

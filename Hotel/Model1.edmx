@@ -137,6 +137,7 @@
           <Property Name="Role" Type="nvarchar" MaxLength="20" Nullable="false" />
           <Property Name="IsBlocked" Type="bit" Nullable="false" />
           <Property Name="CreatedAt" Type="datetime2" Precision="7" Nullable="false" />
+          <Property Name="GuestID" Type="int" />
         </EntityType>
         <Association Name="FK_Cleaning_Floor">
           <End Role="Floor" Type="Self.Floor" Multiplicity="1" />
@@ -300,6 +301,18 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_UserAccount_Guest">
+          <End Role="Guest" Type="Self.Guest" Multiplicity="0..1" />
+          <End Role="UserAccount" Type="Self.UserAccount" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Guest">
+              <PropertyRef Name="GuestID" />
+            </Principal>
+            <Dependent Role="UserAccount">
+              <PropertyRef Name="GuestID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <EntityContainer Name="Хранилище HotelUytModelContainer">
           <EntitySet Name="CleaningAssignment" EntityType="Self.CleaningAssignment" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Floor" EntityType="Self.Floor" Schema="dbo" store:Type="Tables" />
@@ -367,6 +380,10 @@
             <End Role="Stay" EntitySet="Stay" />
             <End Role="StayService" EntitySet="StayService" />
           </AssociationSet>
+          <AssociationSet Name="FK_UserAccount_Guest" Association="Self.FK_UserAccount_Guest">
+            <End Role="Guest" EntitySet="Guest" />
+            <End Role="UserAccount" EntitySet="UserAccount" />
+          </AssociationSet>
         </EntityContainer>
       </Schema></edmx:StorageModels>
     <!-- CSDL content -->
@@ -399,6 +416,7 @@
           <Property Name="GuestID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="FullName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
           <NavigationProperty Name="Stay" Relationship="Self.FK_Stay_Guest" FromRole="Guest" ToRole="Stay" />
+          <NavigationProperty Name="UserAccount" Relationship="HotelUytModel.FK_UserAccount_Guest" FromRole="Guest" ToRole="UserAccount" />
         </EntityType>
         <EntityType Name="Room">
           <Key>
@@ -501,6 +519,8 @@
           <Property Name="Role" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="IsBlocked" Type="Boolean" Nullable="false" />
           <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="7" />
+          <Property Name="GuestID" Type="Int32" />
+          <NavigationProperty Name="Guest" Relationship="HotelUytModel.FK_UserAccount_Guest" FromRole="UserAccount" ToRole="Guest" />
         </EntityType>
         <Association Name="FK_Cleaning_Floor">
           <End Role="Floor" Type="Self.Floor" Multiplicity="1" />
@@ -705,6 +725,10 @@
             <End Role="Stay" EntitySet="Stay" />
             <End Role="StayService" EntitySet="StayService" />
           </AssociationSet>
+          <AssociationSet Name="FK_UserAccount_Guest" Association="HotelUytModel.FK_UserAccount_Guest">
+            <End Role="Guest" EntitySet="Guest" />
+            <End Role="UserAccount" EntitySet="UserAccount" />
+          </AssociationSet>
         </EntityContainer>
         <EntityType Name="Service">
           <Key>
@@ -758,6 +782,18 @@
             </Principal>
             <Dependent Role="StayService">
               <PropertyRef Name="StayID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserAccount_Guest">
+          <End Type="HotelUytModel.Guest" Role="Guest" Multiplicity="0..1" />
+          <End Type="HotelUytModel.UserAccount" Role="UserAccount" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Guest">
+              <PropertyRef Name="GuestID" />
+            </Principal>
+            <Dependent Role="UserAccount">
+              <PropertyRef Name="GuestID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -876,6 +912,7 @@
           <EntitySetMapping Name="UserAccount">
             <EntityTypeMapping TypeName="HotelUytModel.UserAccount">
               <MappingFragment StoreEntitySet="UserAccount">
+                <ScalarProperty Name="GuestID" ColumnName="GuestID" />
                 <ScalarProperty Name="UserId" ColumnName="UserId" />
                 <ScalarProperty Name="Login" ColumnName="Login" />
                 <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />

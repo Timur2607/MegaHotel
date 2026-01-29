@@ -19,7 +19,7 @@ namespace Hotel
         {
             using (var db = new HotelUytEntities())
             {
-                // Показ по заселениям (Stay) + суммы из StayPaymentSummary
+                
                 var data =
                     from s in db.Stay
                     join g in db.Guest on s.GuestID equals g.GuestID

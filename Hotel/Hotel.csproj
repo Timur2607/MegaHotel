@@ -105,6 +105,9 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="MyHistoryPage.xaml.cs">
+      <DependentUpon>MyHistoryPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Nav.cs" />
     <Compile Include="PasswordHelper.cs" />
     <Compile Include="ProfilePage.xaml.cs">
@@ -207,6 +210,10 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="MyHistoryPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="ProfilePage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

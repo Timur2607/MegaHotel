@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Security.Cryptography;
 
-namespace Hotel // если у тебя другой namespace — замени на свой
+namespace Hotel 
 {
     public static class PasswordHelper
     {
